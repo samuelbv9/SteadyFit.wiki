@@ -1,4 +1,3 @@
-```markdown
 # Story Map
 
 ## Engine Architecture
