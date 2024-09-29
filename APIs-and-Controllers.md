@@ -1,1 +1,3 @@
-empty
+# Get Games
+
+# Get Game Details
