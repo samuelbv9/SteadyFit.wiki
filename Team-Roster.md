@@ -1,7 +1,7 @@
 * Yasmeen Alhanuma
 * Nilisha Baid
 * Samuel Bechar
-* Austin Jorda
+* Austin Jordan
 * Hunter Ross
 * Brenden Saur
 * Debbie Shih
