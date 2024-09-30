@@ -6,4 +6,4 @@
 ## Back End Dependencies
 - Flask
 - PostgreSQL
-- GCP
+- AWS
