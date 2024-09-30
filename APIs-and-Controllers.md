@@ -29,7 +29,7 @@ Returns:
 
 # Users API
 These endpoints update and retrieve data from the Users collection in our database. The Users API handles:
-account creation [(link to code)]
-account updates [(link to code)]
-session authentication [(link to code)]
-user profile retrieval [(link to code)]
+* account creation [(link to code)]
+* account updates [(link to code)]
+* session authentication [(link to code)](tocome)
+* user profile retrieval [(link to code)]
