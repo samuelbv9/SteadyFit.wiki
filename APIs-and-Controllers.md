@@ -25,3 +25,11 @@ Returns:
 | exercise_type | JSON          | string        | type of exercise in current game         |
 | num_sessions  | JSON          | integer       | how many times the user should exercise  |
 | goal_details  | JSON          | list          | details for exercise in each session     |
+
+
+# Users API
+These endpoints update and retrieve data from the Users collection in our database. The Users API handles:
+account creation [(link to code)]
+account updates [(link to code)]
+session authentication [(link to code)]
+user profile retrieval [(link to code)]
