@@ -24,7 +24,7 @@ Returns:
 | ------------- | ------------- | ------------- | ---------------------------------------- |
 | exercise_type | JSON          | string        | type of exercise in current game         |
 | num_sessions  | JSON          | integer       | how many times the user should exercise  |
-| goal_details  | JSON          | list          | details for exercise in each session     |
+| distance      | JSON          | integer       | distance for exercise (running miles, etc.)  |
 
 
 ## Users API
