@@ -1,5 +1,5 @@
 ## Get Goal
-Returns a user’s goal for the upcoming week in a certain game.
+Returns a user’s goal for the upcoming week in a certain game. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/a261b5bad0a2ae922587cd0119b1ef3a28619c42/backend/app/views.py#L8))
 
 If the game is using the adaptive algorithm, this goal will be based on their ELO score. Each user has a score that reflects their skill level in comparison to other users based on previous performance, and this is used to calculate their probability of completing a certain exercise. This probability is then used to determine what exercise the user should be assigned for that particular week.
 
@@ -25,7 +25,6 @@ Returns:
 | exercise_type | JSON          | string        | type of exercise in current game         |
 | num_sessions  | JSON          | integer       | how many times the user should exercise  |
 | distance      | JSON          | integer       | distance for exercise (running miles, etc.)  |
-
 
 ## Users API
 These endpoints update and retrieve data from the Users collection in our database. The Users API handles:
