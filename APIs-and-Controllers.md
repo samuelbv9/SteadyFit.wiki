@@ -43,7 +43,7 @@ This endpoint is used to display all active games for a specific user. The serve
 This endpoint returns information related to a particular game: game manager, list of participants, progress in game overall/current week, and participant progress/bets owed.
 
 ## Create New Game (POST /create_game/)
-This endpoint is responsible for creating a new SteadyFit game in the database and setting the user who creates the game as the game’s manager. When a game is created, the goal, exercise type, duration, bet size, and members are sent with the request. The game manager can also select if they want to use adaptive goals or manually set goals.
+This endpoint is responsible for creating a new SteadyFit game in the database and setting the user who creates the game as the game’s manager. When a game is created, the goal, exercise type, duration, bet size, and members are sent with the request. The game manager can also select if they want to use adaptive goals or manually set goals. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/a261b5bad0a2ae922587cd0119b1ef3a28619c42/backend/app/views.py#L76))
 
 ## Join a Game (POST /join_game/)
 This endpoint adds a user to an existing game in the database. The user must be invited by the game manager to join and is then added to the betting pool.
@@ -52,4 +52,4 @@ This endpoint adds a user to an existing game in the database. The user must be 
 This endpoint is called when a user marks a goal as completed. It updates the user’s status for the week for all other participants in the game.
 
 ## Get Bet Details (GET /bet_details/)
-This endpoint shows the overall status of bets in the game at the end of each week. It returns how much each user is owed for the current week and for the entire game.
+This endpoint shows the overall status of bets in the game at the end of each week. It returns how much each user is owed for the current week and for the entire game. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/a261b5bad0a2ae922587cd0119b1ef3a28619c42/backend/app/views.py#L142))
