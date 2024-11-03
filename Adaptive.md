@@ -122,6 +122,7 @@ We will use these functions to simulate database queries. Don't feel obligated t
 ```python
 def get_player_elo(player: string, challenge: string) -> float:
     ...
+
 def set_player_elo(player: string, challenge: string, elo: float):
     ...
 ```
