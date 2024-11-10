@@ -1,5 +1,5 @@
 ## Flow Map
-![Flow Map](https://github.com/samuelbv9/SteadyFit/blob/main/image/flow_map.png?raw=true)
+![Flow Map](https://github.com/samuelbv9/SteadyFit/blob/main/image/flow_map.jpg?raw=true)
 
 ## Title Screen + Onboarding
 
