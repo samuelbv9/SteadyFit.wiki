@@ -1,3 +1,5 @@
+## Flow Map
+
 ## Title Screen
 
 - App name: SteadyFit
