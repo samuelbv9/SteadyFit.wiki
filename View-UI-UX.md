@@ -1,5 +1,6 @@
 ## Flow Map
-![Group 47](https://github.com/user-attachments/assets/aca03f08-b904-4772-9146-9839cb3388f1)
+![Group 50 (1)](https://github.com/user-attachments/assets/5169d855-5789-4aff-a496-470107282ed0)
+
 
 ## Title Screen + Onboarding
 Github Links
@@ -8,9 +9,9 @@ Github Links
 * [Login Screen](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/LoginView.swift#L17)
 * [Login Button](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/LoginRegisterButton.swift#L12)
 
-Title screen contains the title and tagline of the app. Also contains two buttons that lead to sign up and login respectively. Users can sign up and log in with their email and password. Upon registration or sign in, the app will redirect the user to their dashboard. 
+Title screen contains the title and tagline of the app. Also contains two buttons that lead to sign up and login respectively. Users can sign up and log in with their email and password. Upon registration, the app will redirect the user to fill out a fitness survey in order to give the user their initial ELO. 
 
-![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/onboarding.png?raw=true)
+<img width="866" alt="Screenshot 2024-11-11 at 1 49 48 PM" src="https://github.com/user-attachments/assets/86e1d921-05a1-42e6-9fc0-2e382f18f395">
 
 ## Dashboard
 Github Links
@@ -35,7 +36,7 @@ Github Links
 
 We removed the view game details screen because it contained redundant information, since users would be redirected to the game details page anyways. Removing that screen streamlined the process to join a game by reducing the number of clicks needed. This screen simply prompts the user to enter the game code and password (if required) for their desired game. If game is joined successfully, the app redirects the user to their dashboard, where the game is added. 
 
-![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/join_game.png?raw=true)
+<img width="240" alt="Screenshot 2024-11-11 at 1 52 02 PM" src="https://github.com/user-attachments/assets/7040455b-7833-4eb2-8db6-5b4b174f9434">
 
 ## Create a Game
 Github Links
@@ -44,7 +45,7 @@ Github Links
 
 We separated the create game flow into multiple pages so as to not overwhelm the user: workout details, bet details, and setting a password. By clicking through each page, they can gradually add more information to their game, resulting in a relatively simple process. We chose to include a password option to each game to ensure that users are able to secure their game from strangers joining. If the game is successfully created, the app will redirect the user to their dashboard, where they will be able to see their newly created game. 
 
-![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/create_game.png?raw=true)
+<img width="810" alt="Screenshot 2024-11-11 at 1 52 45 PM" src="https://github.com/user-attachments/assets/dff05406-4fd2-4d0c-9978-3be6bf837354">
 
 ## View Game
 Github Links
