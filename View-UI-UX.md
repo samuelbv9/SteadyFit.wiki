@@ -1,5 +1,5 @@
 ## Flow Map
-![Flow Map](https://github.com/samuelbv9/SteadyFit/blob/main/image/flow_map.jpg?raw=true)
+![Group 47](https://github.com/user-attachments/assets/aca03f08-b904-4772-9146-9839cb3388f1)
 
 ## Title Screen + Onboarding
 Github Links
