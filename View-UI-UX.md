@@ -33,7 +33,7 @@ Github Links
 * [Join a Game Screen](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/JoinGameView.swift#L69)
 * [User Input Components (e.g dropdown menu, text fields, etc)](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/ComponentsView.swift#L10)
 
-We removed the view game details screen because it contained redundant information, since users would be redirected to the game details page anyways. Removing that screen streamlined the process to join a game by reducing the number of clicks needed. This screen simply prompts the user to enter the game code and password for their desired game.
+We removed the view game details screen because it contained redundant information, since users would be redirected to the game details page anyways. Removing that screen streamlined the process to join a game by reducing the number of clicks needed. This screen simply prompts the user to enter the game code and password (if required) for their desired game. If game is joined successfully, the app redirects the user to their dashboard, where the game is added. 
 
 ![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/join_game.png?raw=true)
 
@@ -42,7 +42,7 @@ Github Links
 * [Create a Game Screens](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/CreateGameView.swift#L24)
 * [User Input Components (e.g dropdown menu, text fields, etc)](https://github.com/samuelbv9/SteadyFit/blob/6bc2b67698edc528dd52283d9f0843690950c816/SteadyFit/Views/ComponentsView.swift#L10)
 
-We separated the create game flow into multiple pages so as to not overwhelm the user: workout details, bet details, and setting a password. By clicking through each page, they can gradually add more information to their game, resulting in a relatively simple process. We chose to include a password option to each game to ensure that users are able to secure their game from strangers joining. On the final screen, users are also shown the randomly assigned game code for their game, which they can then share with their friends to allow them to join.
+We separated the create game flow into multiple pages so as to not overwhelm the user: workout details, bet details, and setting a password. By clicking through each page, they can gradually add more information to their game, resulting in a relatively simple process. We chose to include a password option to each game to ensure that users are able to secure their game from strangers joining. If the game is successfully created, the app will redirect the user to their dashboard, where they will be able to see their newly created game. 
 
 ![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/create_game.png?raw=true)
 
