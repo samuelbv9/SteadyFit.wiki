@@ -57,3 +57,10 @@ This screen shows the details for a particular user within a specific game, spec
 
 ![TitleOnboarding](https://github.com/samuelbv9/SteadyFit/blob/main/image/view_game.png?raw=true)
 
+## Week Completed
+Github Links
+(This is an MVP feature, have not begun implementing yet)
+Once a week is completed, users will be presented with a button that will show them their weekly payout. They will be able to see how much they have gained/lost. 
+
+<img width="534" alt="Screenshot 2024-11-11 at 1 56 09 PM" src="https://github.com/user-attachments/assets/04b5ce06-88ae-4310-901c-a463444319a5">
+
