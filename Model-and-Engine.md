@@ -27,7 +27,7 @@ The constructor performs two essential operations. First, it creates a limits di
 
 This design approach was chosen for three key reasons. The pre-computation of all combinations enables fast lookups when exact matches are needed. Storing the minimum and maximum limits allows for proper validation of interpolated values. Most importantly, having a complete value space enables accurate interpolation between known points when calculating ratings for values that fall between the discrete points.
 
-The compare_elo method handles the comparison between a player's performance and a challenge, implementing the crux of our ELO rating update system. Here's how it works:
+The `compare_elo` method handles the comparison between a player's performance and a challenge, implementing the crux of our ELO rating update system. Here's how it works:
 
 ```python
 class Challenge:
@@ -59,6 +59,27 @@ class Challenge:
 The method works in two steps. First, it creates a list of tuples containing: the absolute difference between the target rating and each challenge's rating, the challenge's ELO rating, and the challenge's parameter values (like distance and elevation). The method then sorts these challenges by their rating difference and returns them as (rating, parameters) pairs, with the closest matches first in the list.
 
 [[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L19C1-L26C69)
+
+The Challenge class implements data persistence through CSV serialization and deserialization to maintain challenge states across sessions.
+
+The `serialize_challenge_to_csv` function saves a Challenge object's state to a CSV file in three distinct sections.
+
+```python
+def serialize_challenge_to_csv(challenge: Challenge, filename: str):
+    ...
+```
+
+The first row contains the challenge name identifier. The second row stores all variables and their range of possible values. The third row stores all combination-rating pairs.
+
+[[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L222C1-L240C55)
+
+The `deserialize_challenge_from_csv` function reconstructs a Challenge object from a CSV file by inverting the process described above.
+
+```python
+def serialize_challenge_to_csv(challenge: Challenge, filename: str):
+    ...
+```
+[[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L243C1-L270C25)
 
 
 ---
