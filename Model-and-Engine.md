@@ -81,6 +81,26 @@ def deserialize_challenge_from_csv(filename: str) -> Challenge:
 ```
 [[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L243C1-L270C25)
 
+#### Application Details
+
+The Django backend has an endpoint that is called once a day. The purpose of this endpoint is to update game-state data based on if a week of a specific challenge has passed. Within this endpoint our adaptive functions are used several times.
+
+The first usage creates a game [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L951C1-L957C18)] if a game csv file is not found. The game is created from the default game parameters for our app which can be found [here](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L854C1-L900C2). If the game csv is found it deserializes the file into a challenge class.
+
+The next usage bounds the user's challenge parameters to that of the games. It is not expected that the user's parameters will fall outside that of the games, but this is here for security purpose. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1008C1-L1010C18)]
+
+Then the endpoint updates the user's Elo with the `compare_elo` method by plugging in the user's elo, the challenge parameters, and their success or failure of that challenge. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1017C1-L1021C18)]
+
+Then the user's challenge for the next week is updated using the `get_nearest_challenges` method. In this case we select the top challenge, but theoretically we could provide the user with a selection for their next week (instead of just for the first week). [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1034C1-L1043C72)]
+
+Now we save our updated Challenge class by serializing it to a csv. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1054C1-L1054C70)]
+
+The described mechanism above enables the adaptive nature of our challenges by updating user skill level and providing them new challenges based on skill level on a week-by-week basis.
+
+#### Better initial Elos
+
+How can we provide new users with a better starting skill level so we can provide them better challenges? We answer this question with two approaches. Our first approach is a questionnaire which the user may fill out during their onboarding of the app. Our second approach is an Apple health assessment, which takes some measurements of the user's vitals like resting heart rate and VO2 max and uses these numbers to gauge their fitness level.
+
 
 ---
 
