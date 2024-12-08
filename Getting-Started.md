@@ -5,11 +5,6 @@
 
 # Backend Setup
 
-## Dependencies
-- Flask
-- PostgreSQL
-- AWS
-
 ## Steps
 1. Clone this repository to the machine that you wish to run the server on.
 2. Open a new terminal and navigate to the backend directory (`cd SteadyFit/backend`)
