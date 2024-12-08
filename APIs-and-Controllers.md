@@ -22,9 +22,14 @@ Response Codes:
 Returns:
 |    Key        |    Location   |     Type      |   Description                            |
 | ------------- | ------------- | ------------- | ---------------------------------------- |
-| exercise_type | JSON          | string        | type of exercise in current game         |
-| num_sessions  | JSON          | integer       | how many times the user should exercise  |
-| distance      | JSON          | integer       | distance for exercise (running miles, etc.)  |
+| exerciseType | JSON          | string        | type of exercise in current game         |
+| currentDistance      | JSON          | float       | distance for exercise (running miles, etc.) so far this week |
+| currentFrequency      | JSON          | integer       | frequency for exercise (sessions per week) so far this week |
+| expectedDistance      | JSON          | float       | distance for exercise for the entire game |
+| expectedFrequency      | JSON          | float       | frequency for exercise for the entire game  |
+| weekDistanceGoal      | JSON          | float       | distance goal for this week |
+| weekFrequencyGoal      | JSON          | integer       | frequency goal for this week |
+
 
 ## Users API
 These endpoints handle creation and retrieval of information related to users in the app.
