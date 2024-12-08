@@ -262,14 +262,15 @@ By integrating HealthKit, SteadyFit provides a seamless experience for users to 
 #### SQL Database Setup
 
 **Database Selection**
-We use an SQL database (PostgreSQL) to handle user data, challenges, bets, progress tracking, and leaderboards.
+We use an SQL database (PostgreSQL) to store user, game, game participant, workout activity, and Elo score data.
 
 **Table Structure**
-- **Users Table**: Stores user profile information, including Apple Health data integration.
-- **Challenges Table**: Contains details about each challenge (type, goal, participants, etc.).
-- **Bets Table**: Tracks wager amounts, participants, and outcomes.
-- **Progress Table**: Stores weekly progress updates, image verification data, and geolocation.
-- **Leaderboard Table**: Ranks users based on performance in each challenge.
+- **Users Table**: Stores user profile information, including email and name.
+- **Game Table**: Contains details about each game (type, goal, bet, etc.).
+- **Game Participant Table**: Stores participants of each game, weekly & total progress, personal goal, balance, etc.
+- **Activities Table**: Stores the data for every workout a user completes successfully.
+- **Elo Table**: Stores the Elo scores of each different kind of workout for each user.
+[Database Schema](https://github.com/samuelbv9/SteadyFit/blob/main/backend/steadyfit-schema1.sql)
 
 **Database Optimization**
 Indexing frequently queried columns, such as user and challenge IDs, improves query performance. Relationships between tables are established using primary and foreign keys.
@@ -280,13 +281,13 @@ Regular automated backups are configured to ensure data safety and recovery in c
 #### AWS EC2 Instance Setup
 
 **Launching EC2 Instance**
-We use an AWS EC2 instance to host the backend services and the adaptive suggestion algorithm. The instance type is selected based on expected user traffic.
+We use an AWS EC2 instance to host the backend services. The instance type is selected based on expected user traffic.
 
 **Backend Deployment**
 The backend API, which handles app requests, is deployed on the EC2 instance. This API communicates with the SQL database and processes real-time data (user progress, challenge updates, etc.).
 
 **Adaptive Suggestion Algorithm**
-Our adaptive algorithm, which analyzes user data to provide personalized fitness suggestions, runs on the EC2 instance. It dynamically updates recommendations based on user performance.
+Our adaptive algorithm, which analyzes user data to provide personalized fitness suggestions also runs on the EC2 instance. It allows us to dynamically update recommendations based on user performance.
 
 **Security Configuration**
 - **Security Groups**: Configure security groups to allow specific traffic (e.g., HTTP, HTTPS, SSH) while keeping other ports secure.
@@ -294,21 +295,4 @@ Our adaptive algorithm, which analyzes user data to provide personalized fitness
 
 ---
 
-### Contacts/Photo Verification
-
-**Image Verification Process**
-SteadyFit uses image verification to ensure that users are completing their challenges honestly. Users can upload images as proof of their activity (e.g., gym workouts or running sessions). These images are processed and checked for authenticity through the app.
-
-**Verification Technology**
-- **Image Analysis**: SteadyFit integrates image recognition services Amazon Rekognition to verify uploaded photos. These tools help detect and confirm that the images match the context of the challenge (e.g., gym equipment, and running shoes).
-- **Manual Review**: In cases, photos will be distributed to other users for verification. The group will then determine to approve the goal.
-
-**Geolocation for Outdoor Activities**
-For activities like running or cycling, SteadyFit utilizes geolocation verification. The app cross-references users' locations with the challenge's geographical requirements to ensure they are following the rules.
-
-**Contacts for Accountability**
-Contacts will be imported to find friends on the app to form groups. Groups will be used to maintain accountability as well as potentially verify each other's workouts. These contacts can be notified automatically if a user’s progress needs verification or if they are approaching a challenge deadline.
-
-**Data Privacy**
-All image data is encrypted and securely stored in compliance with privacy regulations. Users have full control over their data, and images are only used for verification purposes.
-```
+### Location Verification
