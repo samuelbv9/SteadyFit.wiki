@@ -12,3 +12,7 @@
 4. Activate the virtual environment (`source env/bin/activate`)
 5. Install the dependencies (`pip install -r requirements.txt`)
 6. Set up the server as described in the [Chatter lab](https://eecs441.eecs.umich.edu/asns/chatter-backend)
+
+## Third Party Dependencies
+- django
+- geopy
