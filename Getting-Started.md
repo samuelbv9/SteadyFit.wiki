@@ -6,9 +6,10 @@
 
 ## Front End Dependencies
 - Apple HealthKit API
-- Firebase Authentication (FirebaseAuth) 
-- UserNotifications for reminder notifications
-
+Make sure you have HealthKit capabilities under your project target Signing & Capabilities section
+Make sure you give permission for health data in your info.plist
+- Firebase Authentication (FirebaseAuth)
+Create your own Firebase instance for iOS using this guide: https://firebase.google.com/docs/ios/setup
 
 # Backend Setup
 
