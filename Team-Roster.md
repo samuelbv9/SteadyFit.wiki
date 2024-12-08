@@ -4,6 +4,7 @@ Managed our database, implemented backend APIs for integration with the frontend
 Outlined and implemented APIs for the frontend team to use when interacting with games. Collaborated with frontend team to implement location verification for specific workout types.
 
 ### Samuel Bechar
+Integrated Apple Health for workout tracking and verification, along with location tracking to enhance workout validation. Worked on both the frontend and backend to ensure seamless integration of these features. Additionally, collaborated on connecting various API endpoints to the frontend, debugging issues, and implementing necessary fixes to improve functionality.
 ### Austin Jordan
 ### Hunter Ross
 Developed a multi-dimensional ELO rating system with Austin that tracks performance across complex scenarios using interpolation techniques. The system was validated through two Python simulations testing challenge and player rating convergence. Additionally, created a questionnaire system using quiz.ini that establishes initial fitness ELO ratings based on lifestyle and activity patterns.
