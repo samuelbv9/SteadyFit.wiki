@@ -57,4 +57,4 @@ This endpoint shows the overall status of bets in the game at the end of each we
 This endpoint shows the status of bets in the game at the end of each week for a particular user. It returns how much that specific user is owed for the current week and for the entire game, specifying their gain, loss, and total balance. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/12f4608130e33dfae57746807ab1b91e14635998/backend/app/views.py#L732))
 
 ## Get Activity Type (GET /activity_type/)
-This endpoint fetches the type of exercise for a particular game. This is used to determine what units should be shown and what type of verification (Apple Health or location) is necessary. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/a261b5bad0a2ae922587cd0119b1ef3a28619c42/backend/app/views.py#L812))
+This endpoint fetches the type of exercise for a particular game. This is used to determine what units should be shown and what type of verification (Apple Health or location) is necessary. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/12f4608130e33dfae57746807ab1b91e14635998/backend/app/views.py#L812))
