@@ -1,9 +1,9 @@
 ## Get Goal
 Returns a user’s goal for the upcoming week in a certain game. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L18C1-L66C39))
 
-If the game is using the adaptive algorithm, this goal will be based on their ELO score. Each user has a score that reflects their skill level in comparison to other users based on previous performance, and this is used to calculate their probability of completing a certain exercise. This probability is then used to determine what exercise the user should be assigned for that particular week.
+If the game is using the adaptive algorithm, this goal will be based on their ELO score. Each user has a score that reflects their skill level in comparison to other users based on previous performance, and this is used to calculate their probability of completing a certain exercise. The ELO score is used to determine exactly what exercise the user should be assigned for that particular week.
 
-If the game is using manual goals, this will return the value that the game manager set when the game was initially created.
+If the game is using manual goals, this will return the value that the game creator set when the game was initially created.
 
 The return value is an exact goal for the user; for example, in a running game, the goal would show how many miles the user should aim to run that week in a certain number of sessions.
 
@@ -72,7 +72,7 @@ This API takes in a boolean to determine if the request came from the Apple Heal
 
 ## Firebase
 
-TODO
+We use Firebase for account creation. TODO
 
 ## HealthKit
 
