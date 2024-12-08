@@ -1,5 +1,5 @@
 ### Yasmeen Alhanuma
-Yasmeen was responsible for managing the database, implementing backend APIs for  integration with the frontend, and incorporating the player Elo algorithm into the backend to update user goals dynamically. 
+Managed our database, implemented backend APIs for integration with the frontend, and incorporated the player Elo algorithm into the backend to update user goals dynamically. 
 ### Nilisha Baid
 Outlined and implemented APIs for the frontend team to use when interacting with games. Collaborated with frontend team to implement location verification for specific workout types.
 
