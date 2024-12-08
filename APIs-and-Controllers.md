@@ -72,7 +72,9 @@ This API takes in a boolean to determine if the request came from the Apple Heal
 
 ## Firebase
 
-We use Firebase for account creation. TODO
+We use Firebase for account creation as well as managing login and logout app states. The user needs to provide an email and password in order to sign up. 
+Login Code: https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/LoginViewModel.swift#L16-L69
+Register Code (Also creating user in our own db): https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/RegisterViewModel.swift#L15-L117
 
 ## HealthKit
 
