@@ -132,14 +132,12 @@ SteadyFit leverages Apple's HealthKit framework to access and share health and f
 
 1. **Enable HealthKit Capability**
 
-    In Xcode, select the project and enable the HealthKit capability.
+    In Xcode, select the project target and enable the HealthKit capability under Signing and Capabilities.
     Do not select the Clinical Health Records checkbox unless specifically needed.
 
 2. **Create HealthKit Store**
 
-    ```swift
-    let healthStore = HKHealthStore()
-    ```
+    [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L25-L30)
 
 3. **Check HealthKit Availability**
 
