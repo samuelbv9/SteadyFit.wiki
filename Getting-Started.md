@@ -5,11 +5,11 @@
 4. To run the project, click the run button on the top left of the screen. The first run will take around 1-2 minutes, subsequent runs will build and run faster. 
 
 ## Front End Dependencies
-- Apple HealthKit API
-Make sure you have HealthKit capabilities under your project target Signing & Capabilities section
-Make sure you give permission for health data in your info.plist
-- Firebase Authentication (FirebaseAuth)
-Create your own Firebase instance for iOS using this guide: https://firebase.google.com/docs/ios/setup
+- Apple HealthKit API:
+1. Make sure you have HealthKit capabilities under your project target Signing & Capabilities section
+2. Make sure you give permission for health data in your info.plist
+- Firebase Authentication (FirebaseAuth):
+1. Create your own Firebase instance for iOS using this guide: https://firebase.google.com/docs/ios/setup
 
 # Backend Setup
 
