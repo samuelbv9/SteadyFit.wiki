@@ -76,7 +76,7 @@ The first row contains the challenge name identifier. The second row stores all 
 The `deserialize_challenge_from_csv` function reconstructs a Challenge object from a CSV file by inverting the process described above.
 
 ```python
-def serialize_challenge_to_csv(challenge: Challenge, filename: str):
+def deserialize_challenge_from_csv(filename: str) -> Challenge:
     ...
 ```
 [[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L243C1-L270C25)
