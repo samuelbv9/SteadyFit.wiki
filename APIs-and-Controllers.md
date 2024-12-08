@@ -67,8 +67,16 @@ This API takes in a boolean to determine if the request came from the Apple Heal
 
 ## Firebase
 
+TODO
+
 ## HealthKit
+
+We use Apple's HealthKit to verify a user's completion of a workout by tracking data specific to the workout type, such as steps for running or yards for swimming. More details about how we use HealthKit can be found [here](https://github.com/samuelbv9/SteadyFit/wiki/Model-and-Engine#healthkit-integration) ([link to code](TODO))
+
+## CoreLocation
+
+On the frontend, we use CoreLocation to convert an address entered by a user to the latitude and longitude associated with that location. These values are then used to make a request to the backend to store the coordinates along with the user's participation in a specific game. ([link to code — postGame](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/Game.swift#L294-L317)) ([link to code — joinGame](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/Game.swift#L215-L239))
 
 ## geopy
 
-We use geopy to determine the user's distance from their chosen location for swimming and strength training games. Since the user's location is stored as coordinates, we added this to increase the range in which users can mark the workout as completed to 200m. [[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L535-L551)
+On the backend, we use geopy to determine the user's distance from their chosen location for swimming and strength training games. Since the user's location is stored as coordinates, we added this to increase the range in which users can mark the workout as completed to 200m. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L535-L551))
