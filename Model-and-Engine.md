@@ -1,7 +1,7 @@
 # Story Map
 ![Story Map](https://github.com/samuelbv9/SteadyFit/blob/main/image/Stiry_Map.png?raw=true)
 ## Engine Architecture
-![Engine Architecture](https://github.com/samuelbv9/SteadyFit/blob/main/image/Engine_Architecture.png?raw=true)
+<img width="1142" alt="Screenshot 2024-12-08 at 3 49 45 PM" src="https://github.com/user-attachments/assets/f805cac7-d7d3-4a61-bb17-df2e9e4670cf">
 ### Adaptive Algorithm
 
 #### Overview
