@@ -48,6 +48,17 @@ The method then: calculates an interpolated ELO rating for the challenge using w
 
 This approach was chosen because it provides smooth transitions between known ratings, preventing sudden jumps in difficulty. The multi-dimensional interpolation allows the system to handle complex challenges with multiple variables while maintaining accuracy.
 
+The `get_nearest_challenges` method provides a way to match players with appropriately challenging activities. It takes a target ELO rating and returns a sorted list of challenges based on how closely their difficulty matches that rating.
+
+```python
+class Challenge:
+    def get_nearest_challenges(self, rating: float) -> List[tuple]:
+        ...
+```
+
+The method works in two steps. First, it creates a list of tuples containing: the absolute difference between the target rating and each challenge's rating, the challenge's ELO rating, and the challenge's parameter values (like distance and elevation). The method then sorts these challenges by their rating difference and returns them as (rating, parameters) pairs, with the closest matches first in the list.
+
+[[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L19C1-L26C69)
 
 
 ---
