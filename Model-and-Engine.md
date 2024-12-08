@@ -97,10 +97,27 @@ Now we save our updated Challenge class by serializing it to a csv. [[code](http
 
 The described mechanism above enables the adaptive nature of our challenges by updating user skill level and providing them new challenges based on skill level on a week-by-week basis.
 
-#### Better initial Elos
+### Better Initial Elos
 
 How can we provide new users with a better starting skill level so we can provide them better challenges? We answer this question with two approaches. Our first approach is a questionnaire which the user may fill out during their onboarding of the app. Our second approach is an Apple health assessment, which takes some measurements of the user's vitals like resting heart rate and VO2 max and uses these numbers to gauge their fitness level.
 
+#### Health Questionnaire
+
+The health questionnaire is quite simple. We provide the user with questions defined [here](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/quiz.py#L5C1-L60C6). We then score the user's questionnaire by starting with the default Elo, and multiplying the user's score with the multiplier defined with the questions. The scoring function can be found [here](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/quiz.py#L108C1-L133C30). 
+
+#### Apple Health scoring
+
+The InitEloAppleHealth function calculates an initial ELO rating by combining two key fitness metrics: VO2 max and resting heart rate. It first standardizes these inputs using z-scores, comparing them against population averages (33.35 for VO2 max and 65.5 for resting heart rate) and their respective standard deviations (3.77 and 7.7). The function then applies weights to these standardized scores, with VO2 max having a positive weight of 100 (higher values increase the ELO) and resting heart rate having a negative weight of 50 (lower values increase the ELO). These weighted scores are combined with a base ELO of 1200, resulting in a final rating that reflects the player's fitness level relative to the general population. The formula can be expressed as: ELO = 1200 + 100*(VO2max_zscore) - 50*(RH_zscore), where the z-scores represent how many standard deviations each metric is from its population mean.
+
+[[code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/applehealth.py#L3C1-L66C22)
+
+This standardization approach using z-scores puts both VO2 max and resting heart rate on the same statistical playing field, regardless of their different measurement scales. The weighted formula (100 for VO2 max and -50 for heart rate) reflects the reality that VO2 max is a stronger indicator of fitness than resting heart rate, while the negative weight for heart rate correctly accounts for lower values being better.
+
+#### Application
+
+Our Django backend has an `initialize_elo` endpoint that handles two different methods of establishing a user's initial ELO rating: either through Apple Health metrics (VO2 max and resting heart rate) or through quiz answers. The function validates the incoming POST request data, calculates the appropriate ELO score using either `InitEloAppleHealth` or `evaluate_quiz` depending on the source, and then stores identical ELO scores for five different activity types (walking, running, swimming, cycling, and strength training) in the UserEloRatings database table.
+
+[[code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1106C1-L1172C59)
 
 ---
 
