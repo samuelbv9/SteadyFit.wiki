@@ -7,36 +7,48 @@
 
 #### Overview
 
-SteadyFit employs an adaptive algorithm based on the Elo rating system to personalize fitness challenges and optimize workout routines. This system dynamically adjusts to user performance, ensuring that challenges remain engaging and effective over time. By applying the Elo model to fitness challenges, we create a system that accurately predicts a user's likelihood of success for any given workout, allowing for highly personalized and motivating fitness goals.
+The Adaptive Elo Algorithm creates a rating system that tracks and adjusts difficulty scores for tasks with multiple adjustable settings, automatically learning which combinations are harder or easier based on how well people perform at them. This allows for precise difficulty assessments of complex challenges where multiple factors contribute to the overall rating, such as distance and elevation in running challenges, or distance and time targets in swimming challenges.
 
-#### Key Features
-
-- **Elo-based Rating System**: Estimates user fitness levels and challenge difficulties.
-- **Linear Interpolation**: Allows for flexible challenge settings between predefined difficulty levels.
-- **Bidirectional Conversion**: Translates between success rates, Elo ratings, and challenge parameters.
-- **Scalable API Design**: Enables future algorithm improvements without disrupting the application.
+At the core of the Adaptive Elo Algorithm is the Challenge class, which manages ELO ratings across multiple dimensions and provides key functionality for comparing performances and finding appropriate challenges.
 
 #### Implementation Details
 
-**Elo Model Adaptation**
+The Challenge constructor takes a name parameter to identify the challenge, a dictionary of variables mapping names to their possible values, and an optional initial ELO rating that defaults to 1200.
 
-The Elo model, originally developed for chess rankings, is adapted to fitness challenges. It provides a sophisticated method for estimating an individual's fitness level based on their performance history.
+```python
+class Challenge:
+    def __init__(self, name: str, vars: Dict[str, List[float]], inital_elo: int = 1200):
+        ...
+```
 
-**Linear Interpolation**
+The constructor performs two essential operations. First, it creates a limits dictionary that stores the minimum and maximum allowed values for each variable, enabling validation of interpolated values later. Second, it generates a complete map of all possible value combinations using Python's product function, assigning each combination the initial ELO rating.
 
-To accommodate an infinite range of challenges:
-  - Predefined difficulty ratings are set for discrete challenges (e.g., 1 mile, 1.5 miles, 2 miles).
-  - Linear interpolation is used to calculate difficulty for challenges between these predefined points.
+[[link to code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L8C1-L17C48)
 
-**Goal Setting**
+This design approach was chosen for three key reasons. The pre-computation of all combinations enables fast lookups when exact matches are needed. Storing the minimum and maximum limits allows for proper validation of interpolated values. Most importantly, having a complete value space enables accurate interpolation between known points when calculating ratings for values that fall between the discrete points.
 
-The system can determine appropriate challenge parameters based on desired success rates:
-  - Calculate Elo rating for desired success rate.
-  - Translate Elo rating to specific challenge parameters (not specified how exactly this will work yet).
+The compare_elo method handles the comparison between a player's performance and a challenge, implementing the crux of our ELO rating update system. Here's how it works:
 
-#### Future Considerations
+```python
+class Challenge:
+    def compare_elo(
+        self, player_elo: float, challenge_values: Tuple, outcome: float
+    ) -> Tuple[float, float]:
+        ...
+```
+[[link to entire method]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L130C1-L215C48)
 
-While machine learning approaches were initially explored, the current implementation uses the Elo-based system with linear interpolation for its balance of simplicity, interpretability, and effectiveness. The API design allows for potential future integration of more sophisticated algorithms as more data becomes available and insights are gained over time.
+The method first validates that the challenge values fall within allowed ranges. If the challenge exactly matches a known combination in the ELO database, it performs a simple ELO update using the standard formula and returns the new ratings. [[link to relevant code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L138C1-L145C53)
+
+For challenges that don't exactly match known values, the method performs multi-dimensional interpolation. For each dimension, it identifies the nearest lower and upper bounds from the known values. For example, if a player runs 7.5km but the system only knows ratings for 5km and 10km, these become the bounds for interpolation. [[link to relevant code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L152C1-L166C53)
+
+The system calculates interpolation weights using linear interpolation in each dimension. The weight for each known point is determined by its relative distance to the target value, with closer points having higher weights. This ensures smooth transitions between known ratings. [[link to relevant code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L168C1-L194C35)
+
+The method then: calculates an interpolated ELO rating for the challenge using weighted averages, updates the player's ELO based on their performance against this interpolated rating, distributes the rating changes back to the known points proportionally to their weights. [[link to relevant code]](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/adaptive/elo.py#L196C1-L215C48)
+
+This approach was chosen because it provides smooth transitions between known ratings, preventing sudden jumps in difficulty. The multi-dimensional interpolation allows the system to handle complex challenges with multiple variables while maintaining accuracy.
+
+
 
 ---
 
