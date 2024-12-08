@@ -1,5 +1,7 @@
 ### Yasmeen Alhanuma
 ### Nilisha Baid
+Outlined and implemented APIs for the frontend team to use when interacting with games. Collaborated with frontend team to implement location verification for specific workout types.
+
 ### Samuel Bechar
 ### Austin Jordan
 ### Hunter Ross
