@@ -71,7 +71,7 @@ TODO
 
 ## HealthKit
 
-We use Apple's HealthKit to verify a user's completion of a workout by tracking data specific to the workout type, such as steps for running or yards for swimming. More details about how we use HealthKit can be found [here](https://github.com/samuelbv9/SteadyFit/wiki/Model-and-Engine#healthkit-integration) ([link to code TODO](TODO))
+We use Apple's HealthKit to verify a user's completion of a workout by tracking data specific to the workout type, such as steps for running or yards for swimming. More details about how we use HealthKit can be found [here](https://github.com/samuelbv9/SteadyFit/wiki/Model-and-Engine#healthkit-integration) ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/ViewModels/HealthStore.swift#L10-L178))
 
 ## CoreLocation
 
