@@ -90,7 +90,7 @@ The first usage creates a game [[code](https://github.com/samuelbv9/SteadyFit/bl
 
 The next usage bounds the user's challenge parameters to that of the games. It is not expected that the user's parameters will fall outside that of the games, but this is here for security purpose. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1008C1-L1010C18)]
 
-Then the endpoint updates the user's Elo with the `compare_elo` method by plugging in the user's elo, the challenge parameters, and their success or failure of that challenge. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1017C1-L1029)]
+Then the endpoint updates the user's Elo with the `compare_elo` method by plugging in the user's elo, the challenge parameters, and their success or failure of that challenge. [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L999-L1029)]
 
 Then the user's challenge for the next week is updated using the `get_nearest_challenges` method. In this case we select the top challenge, but theoretically we could provide the user with a selection for their next week (instead of just for the first week). [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1034C1-L1043C72)]
 
