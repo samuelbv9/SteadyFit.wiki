@@ -141,7 +141,7 @@ SteadyFit leverages Apple's HealthKit framework to access and share health and f
 
 #### Requesting Authorization
 
-    We need to check that the user has given permission to use HealthKit and if not, request those permissions. For this app, we need permission to access user workouts. [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L33-L44)
+We need to check that the user has given permission to use HealthKit and if not, request those permissions. For this app, we need permission to access user workouts. [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L33-L44)
 
 #### Reading/Writing Workout Data
 
