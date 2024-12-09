@@ -10,7 +10,8 @@ Developed a multi-dimensional ELO rating system with Hunter that tracks performa
 ### Hunter Ross
 Developed a multi-dimensional ELO rating system with Austin that tracks performance across complex scenarios using interpolation techniques. The system was validated through two Python simulations testing challenge and player rating convergence. Additionally, created a questionnaire system using quiz.ini that establishes initial fitness ELO ratings based on lifestyle and activity patterns.
 ### Brenden Saur
+Worked on the frontend to create the interface and integrate with the backend for the following: dashboard, viewing a game (including end of week and completion), and user registration/login. 
 ### Debbie Shih
-Designed the UI/UX and created the high fidelity wireframe on Figma. Created the frontend for the following user flows: creating a game, joining a game, location verification, and onboarding. 
+Designed the UI/UX and created the high fidelity wireframe on Figma. Worked on the frontend to create the interface and integrate with the backend for the following user flows: creating a game, joining a game, location verification, and onboarding. 
 
 
