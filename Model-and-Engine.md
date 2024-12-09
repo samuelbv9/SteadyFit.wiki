@@ -202,8 +202,17 @@ Our adaptive algorithm, which analyzes user data to provide personalized fitness
 - **Security Groups**: Configure security groups to allow specific traffic (e.g., HTTP, HTTPS, SSH) while keeping other ports secure.
 - **SSL/TLS**: Ensure secure communication between the app, backend, and database by enabling SSL/TLS encryption.
 
+#### Updating Database
+
+#### General Queries
+
 ---
+
+### Creating & Joining a Game
+
+---
+
 
 ### Location Verification
 
-### 
+---
