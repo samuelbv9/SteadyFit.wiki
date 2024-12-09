@@ -205,3 +205,5 @@ Our adaptive algorithm, which analyzes user data to provide personalized fitness
 ---
 
 ### Location Verification
+
+### 
