@@ -61,6 +61,9 @@ This endpoint shows the overall status of bets in the game at the end of each we
 ## Get Personal Bet Details (GET /personal_bet_details/)
 This endpoint shows the status of bets in the game at the end of each week for a particular user. It returns how much that specific user is owed for the current week and for the entire game, specifying their gain, loss, and total balance. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L732C1-L771C39))
 
+## Add Workout (POST /add_workout/)
+This endpoint adds a new workout to a user's participation in a certain game. The request must include both the user ID and game code, along with information about the workout that was completed, such as distance and duration. For swimming and strength training workouts, the request must also include the latitude and longitude of the user's location. To verify what was added, the response includes the activity type and workout completion data. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L487))
+
 ## Get Activity Type (GET /activity_type/)
 This endpoint fetches the type of exercise for a particular game. This is used to determine what units should be shown and what type of verification (Apple Health or location) is necessary. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L812C1-L839C7))
 
