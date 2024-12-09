@@ -263,11 +263,11 @@ The next type of update our backend performs are weekly updates. If a week has p
 
 ### Location Verification
 
-## Overview
+#### Overview
 
 Location verification is used to confirm that users have completed their workout; specifically, this feature applies to workout types that occur at a specific location, like strength training, rather than workouts that track distance, like running. Overall, this form of verification ensures fair play, increasing user confidence in their games and the app as a whole.
 
-## App to Backend
+#### App to Backend
 
 For each strength training or swimming game, the user is required to type in an address where they plan to complete their workouts. Internally, the app converts the address to a set of coordinates, which are then passed to the create_game endpoint if the user is creating a new game or the join_game endpoint if the user is joining an existing game. In the backend, these values are then stored in the GameParticipants table in the database to ensure that they are associated with the user in a particular game. 
 
@@ -278,7 +278,7 @@ Then, when a user tries to upload and verify a new workout, the app fetches the 
 
 [upload workout code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/Views/GameCard.swift#L90-L140)
 
-## Backend to App
+#### Backend to App
 
 Location data is fetched from the backend when the user tries to upload and verify a new workout. The frontend sends the request discussed above, which includes the latitude and longitude of the user's current location. Then, on the backend, the user's expected location for that game is fetched from the database and compared with the input location. Using the geopy library, the app allows for a 200m margin of error in case the user is slightly further from the exact coordinates that were stored. Finally, the frontend receives a response that indicates if the workout was successfully added or not.
 
