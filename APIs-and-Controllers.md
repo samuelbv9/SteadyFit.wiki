@@ -70,7 +70,7 @@ This endpoint returns the last time that a workout was uploaded for a certain us
 ## Get Activity Type (GET /activity_type/)
 This endpoint fetches the type of exercise for a particular game. This is used to determine what units should be shown and what type of verification (Apple Health or location) is necessary. ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L812C1-L839C7))
 
-## Initialize Elo (POST /activity_type/)
+## Initialize Elo (POST /initialize_elo/)
 This API takes in a boolean to determine if the request came from the Apple Health process or quiz if it came from Apple Health it takes in the VO2 max and resting heart rate to initialize the elo score. If it comes from the quiz it takes in the quiz score to initialize the elo rating score.
 ([link to code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L1106-L1172))
 
