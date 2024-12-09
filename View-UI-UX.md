@@ -1,5 +1,6 @@
 ## Flow Map
-![Group 52 (1)](https://github.com/user-attachments/assets/a90ec97a-734f-4d10-8114-fb9fa4bf0306)
+![Group 57 (2)](https://github.com/user-attachments/assets/58623fe4-f2a7-460b-8be6-54f491e5013e)
+
 
 
 ## Title Screen + Onboarding
@@ -14,7 +15,7 @@ Github Links
 
 Title screen contains the title and tagline of the app. Also contains two buttons that lead to sign up and login respectively. Users can sign up and log in with their email and password. Upon registration, the app will redirect the user to the onboarding process. The app will attempt to fetch the user's apple health information– if not, users will need to manually fill out a survey. Once the Apple Health information (or survey) is filled out, the app will display the ELO score and redirect the user to the dashboard. 
 
-<img width="854" alt="Screenshot 2024-12-07 at 7 36 09 PM" src="https://github.com/user-attachments/assets/77bb9143-cd55-4798-b5b4-9879bae3ece8">
+<img width="565" alt="Screenshot 2024-12-09 at 9 46 45 AM" src="https://github.com/user-attachments/assets/1cb3e791-fef9-4bf2-afd2-02f6fe30416e">
 
 ## Dashboard
 Github Links
