@@ -84,7 +84,7 @@ def deserialize_challenge_from_csv(filename: str) -> Challenge:
 
 #### Application Details
 
-The Django backend has an endpoint that is called once a day. The purpose of this endpoint is to update game-state data based on if a week of a specific challenge has passed. Within this endpoint our adaptive functions are used several times.
+The Django backend has an endpoint that is called as necessary to perform relevant updates on the database. The purpose of this endpoint is to update game-state data based on if a week of a specific challenge has passed. Within this endpoint our adaptive functions are used several times.
 
 The first usage creates a game [[code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L951C1-L957C18)] if a game csv file is not found. The game is created from the default game parameters for our app which can be found [here](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/backend/app/views.py#L854C1-L900C2). If the game csv is found it deserializes the file into a challenge class.
 
