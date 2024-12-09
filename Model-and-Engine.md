@@ -137,112 +137,22 @@ SteadyFit leverages Apple's HealthKit framework to access and share health and f
 
 2. **Create HealthKit Store**
 
-    [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L25-L30)
-
-3. **Check HealthKit Availability**
-
-    ```swift
-    if HKHealthStore.isHealthDataAvailable() { 
-        // Proceed with HealthKit integration 
-    } else { 
-        // Handle unavailability 
-    }
-    ```
+    Initialize health store instance for the app [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L25-L30)
 
 #### Requesting Authorization
 
-We request permission to access specific types of health data relevant to our fitness challenges:
+    We need to check that the user has given permission to use HealthKit and if not, request those permissions. For this app, we need permission to access user workouts. [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L33-L44)
 
-```swift
-let typesToRead = Set([
-    HKObjectType.quantityType(forIdentifier: .stepCount)!,
-    HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
-    HKObjectType.workoutType()
-])
+#### Reading/Writing Workout Data
 
-let typesToShare = Set([
-    HKObjectType.quantityType(forIdentifier: .stepCount)!,
-    HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
-    HKObjectType.workoutType()
-])
+1. **Get Last Upload Date**
+    Get the last time a workout was uploaded for a user in a specific game so we can only query for workouts that come after that date [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L46-L94)
 
-healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead) { (success, error) in
-    if success {
-        // Authorization granted, proceed with data access
-    } else {
-        // Handle authorization failure
-    }
-}
-```
+2. **Get Relevant Workouts**
+    We need to read the users workout data since last upload date and filter by the type of workout in the specific game such as running or swimming. We do this using a HealthKit query [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L129-L178)
 
-#### Reading Health Data
-
-**Sample Query for Step Count**
-
-```swift
-let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
-let query = HKSampleQuery(sampleType: stepType, predicate: nil, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, results, error) in
-    guard let samples = results as? [HKQuantitySample] else {
-        // Handle error
-        return
-    }
-    
-    // Process step count data
-}
-healthStore.execute(query)
-```
-
-**Statistics Query for Total Distance**
-
-```swift
-let distanceType = HKQuantityType.quantityType(forIdentifier: .distanceWalkingRunning)!
-let query = HKStatisticsQuery(quantityType: distanceType, quantitySamplePredicate: nil, options: .cumulativeSum) { (_, result, _) in
-    guard let sum = result?.sumQuantity() else {
-        // Handle error
-        return
-    }
-    
-    let totalDistance = sum.doubleValue(for: HKUnit.meter())
-    // Use total distance for challenge progress
-}
-healthStore.execute(query)
-```
-
-#### Writing Workout Data
-
-```swift
-let workoutConfiguration = HKWorkoutConfiguration()
-workoutConfiguration.activityType = .running
-workoutConfiguration.locationType = .outdoor
-
-let workout = HKWorkout(activityType: .running, start: startDate, end: endDate, duration: duration, totalEnergyBurned: nil, totalDistance: HKQuantity(unit: .meter(), doubleValue: distance), metadata: nil)
-
-healthStore.save(workout) { (success, error) in
-    if success {
-        // Workout saved successfully
-    } else {
-        // Handle error
-    }
-}
-```
-
-#### Observing Changes
-
-```swift
-let query = HKObserverQuery(sampleType: stepType, predicate: nil) { (query, completionHandler, error) in
-    if error == nil {
-        // Fetch updated data and update UI
-    }
-    completionHandler()
-}
-
-healthStore.execute(query)
-
-// Enable background delivery
-healthStore.enableBackgroundDelivery(for: stepType, frequency: .immediate) { (success, error) in
-    // Handle success or failure
-}
-```
+3. **Upload to DB**
+    Once we have our selection of workouts to upload we need to send them to our database to store the activity [here](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L180-L238)
 
 #### Privacy and Security
 
