@@ -297,6 +297,7 @@ Location verification is used to confirm that users have completed their workout
 For each strength training or swimming game, the user is required to type in an address where they plan to complete their workouts. Internally, the app converts the address to a set of coordinates, which are then passed to the create_game endpoint if the user is creating a new game or the join_game endpoint if the user is joining an existing game. In the backend, these values are then stored in the GameParticipants table in the database to ensure that they are associated with the user in a particular game. 
 
 [create_game code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/Game.swift#L294-L317)
+
 [join_game code](https://github.com/samuelbv9/SteadyFit/blob/3d6dbec3f4b2c40084bf2b96462743b40d6b1256/SteadyFit/Game.swift#L215-L239)
 
 Then, when a user tries to upload and verify a new workout, the app fetches the user's location. This is passed to the add_workout endpoint, which determines if the workout was successfully completed or not.
