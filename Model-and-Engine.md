@@ -224,6 +224,7 @@ Our create game and join game endpoints receive information from our frontend to
 To display information to our users, we created several endpoints that query our database for various information. 
 
 Our goal() endpoint queries the database for all of the necessary data so the frontend can display the user's weekly and total progress in their game.
+
 [goal stats backend](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L46-L62)
 
 [display goal stats frontend](https://github.com/samuelbv9/SteadyFit/blob/4f1b09255af4296a9be637e80238b7b2e7780efa/SteadyFit/Views/ActiveGameView.swift#L154-L198)
@@ -231,6 +232,7 @@ Our goal() endpoint queries the database for all of the necessary data so the fr
 [display goal stats frontend](https://github.com/samuelbv9/SteadyFit/blob/4f1b09255af4296a9be637e80238b7b2e7780efa/SteadyFit/ViewModels/ActiveGameViewModel.swift#L18-L39)
 
 Our personal_bet_details() endpoint returns a user's financial standing in a game. 
+
 [display balance for active game](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/ActiveGameView.swift#L377C1-L425C34)
 
 [display balance for completed game](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/GameCompletedView.swift#L151-L198)
@@ -240,6 +242,7 @@ Our personal_bet_details() endpoint returns a user's financial standing in a gam
 [API implementation](https://github.com/samuelbv9/SteadyFit/blob/a427e0ef5ee7d7d6acb0e2ee5176eca4a2be9566/backend/app/views.py#L758-L769)
 
 Our past_games() and active_games() endpoints return the past and active games for a given user. 
+
 [Display active games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Game.swift#L46-L90)
 
 [Display active games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/HomeView.swift#L18-L57)
