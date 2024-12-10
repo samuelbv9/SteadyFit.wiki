@@ -207,13 +207,17 @@ Our adaptive algorithm, which analyzes user data to provide personalized fitness
 ### Database Queries In API Endpoints
 
 #### General Queries
+
 #### App to Backend
 To populate and read from our database, we have several endpoints that perform different queries. 
 Our create game and join game endpoints receive information from our frontend to insert games and participants into our database. 
+
 [create game frontend ](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Game.swift#L320-L380)
+
 [create game backend](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L370-L382)
 
 [join game frontend](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Game.swift#L241-L291)
+
 [join game backend](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L429-L477)
 
 #### Backend to App
@@ -221,43 +225,53 @@ To display information to our users, we created several endpoints that query our
 
 Our goal() endpoint queries the database for all of the necessary data so the frontend can display the user's weekly and total progress in their game.
 [goal stats backend](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L46-L62)
+
 [display goal stats frontend](https://github.com/samuelbv9/SteadyFit/blob/4f1b09255af4296a9be637e80238b7b2e7780efa/SteadyFit/Views/ActiveGameView.swift#L154-L198)
+
 [display goal stats frontend](https://github.com/samuelbv9/SteadyFit/blob/4f1b09255af4296a9be637e80238b7b2e7780efa/SteadyFit/ViewModels/ActiveGameViewModel.swift#L18-L39)
 
 Our personal_bet_details() endpoint returns a user's financial standing in a game. 
 [display balance for active game](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/ActiveGameView.swift#L377C1-L425C34)
+
 [display balance for completed game](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/GameCompletedView.swift#L151-L198)
+
 [front end call to API](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/ActiveGameViewModel.swift#L53-L86)
+
 [API implementation](https://github.com/samuelbv9/SteadyFit/blob/a427e0ef5ee7d7d6acb0e2ee5176eca4a2be9566/backend/app/views.py#L758-L769)
 
 Our past_games() and active_games() endpoints return the past and active games for a given user. 
 [Display active games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Game.swift#L46-L90)
+
 [Display active games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/HomeView.swift#L18-L57)
+
 [Active games API implementation](https://github.com/samuelbv9/SteadyFit/blob/a427e0ef5ee7d7d6acb0e2ee5176eca4a2be9566/backend/app/views.py#L201-L224)
 
 [Display past games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Game.swift#L110-L152)
+
 [Display past games](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/Views/ProfileView.swift#L16-L57)
+
 [Past games API implementation](https://github.com/samuelbv9/SteadyFit/blob/a427e0ef5ee7d7d6acb0e2ee5176eca4a2be9566/backend/app/views.py#L141-L163)
 
 
 
 #### Updating Database
 Our backend performs updates on our database for two reasons. When a user adds a workout through the app, the add_workout() endpoint will be called. This endpoint verifies the location information about the workout; if the location is verified, this endpoint will query the database to update the user's progress for the current week and their progress to their overall goal. These updates are used later for determining if a user is a winner or a loser for a given week. 
+
 [Location verification and user progress update](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L534-L567)
 
 The next type of update our backend performs are weekly updates. If a week has passed since a game's last update, this function will reset the weekly progress for all participants, split the bets of the losers for that week among the winners for that week, and calculate each participant's new elo score based on their performance for that week. If a week has passed and the game was set to adaptive during its creation, this function will use the performance of each participant for that week to update their goal. Lastly, if the number of weeks that have passed exceeds the duration of the game, this function will deactivate the game. 
 
 [Reset user weekly stats](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L1045-L1051)
+
 [Split loser's bets among winners](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L1059-L1089)
+
 [Update user's elo score](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L999-L1029)
+
 [Update user's goal](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L1032-L1043)
+
 [Deactivate game](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L1091-L1098)
 
 
-
----
-
-### Creating & Joining a Game
 
 ---
 
