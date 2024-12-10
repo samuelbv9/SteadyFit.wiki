@@ -220,6 +220,14 @@ Our create game and join game endpoints receive information from our frontend to
 
 [join game backend](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L429-L477)
 
+Our add_workout() endpoint receives workout data from the front end to populate our activities table as well as to update user weekly and total progress. 
+
+[workout data frontend to backend](https://github.com/samuelbv9/SteadyFit/blob/main/SteadyFit/ViewModels/HealthStore.swift#L180-L238)
+
+[adding workout data to database](https://github.com/samuelbv9/SteadyFit/blob/main/backend/app/views.py#L556-L567)
+
+
+
 #### Backend to App
 To display information to our users, we created several endpoints that query our database for various information. 
 
